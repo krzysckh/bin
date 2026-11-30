@@ -1,0 +1,13 @@
+#!/bin/sh
+
+[ "$1" = "" ] && exit 1
+[ "$2" = "" ] && exit 1
+
+n=`pdftk $1 dump_data | grep NumberOfPages | cut -f2 -d:`
+n=$((n))
+s=""
+for i in `seq $2`; do
+    s="$s 1-$n"
+done
+
+pdftk "$1" cat $s output /dev/stdout

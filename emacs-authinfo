@@ -1,0 +1,9 @@
+#!/bin/sh
+
+[ "$1" = "" ] && exit 1
+
+if [ "$2" = "" ]; then
+  emacs -Q --batch --eval "(require 'auth-source)" --eval "(message \"%s\" (cadr (auth-source-user-and-password \"$1\")))" 2>&1 | tr -d '\n'
+else
+  emacs -Q --batch --eval "(require 'auth-source)" --eval "(message \"%s\" (cadr (auth-source-user-and-password \"$1\" \"$2\")))" 2>&1 | tr -d '\n'
+fi
